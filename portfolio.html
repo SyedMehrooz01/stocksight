@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>StockSight AI — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+<div class="bg">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+</div>
+<div class="grid-lines"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">📈</div>
+    StockSight<span style="color:var(--accent)"> AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="market.html" class="nav-link">Markets</a>
+    <a href="portfolio.html" class="nav-link active">Portfolio</a>
+    <a href="signals.html" class="nav-link">Signals</a>
+    <a href="learn.html" class="nav-link">Learn</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-accent">Get started free</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">LIVE</div>
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <div class="page-title">My <span>Portfolio</span></div>
+      <div class="page-sub">Last synced today at 09:31 EST · 8 positions</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-export">⬇ Export CSV</button>
+      <button class="btn-add">+ Add Position</button>
+    </div>
+  </div>
+
+  <!-- BIG VALUE CARD -->
+  <div class="big-val-card">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;flex-wrap:wrap">
+      <div>
+        <div class="bv-label">Total portfolio value</div>
+        <div class="bv-val">$84,312.40</div>
+        <div class="bv-sub">▲ +$6,241.18 (+8.00%) all time</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Today's P&L</div>
+        <div style="font-family:var(--mono);font-size:28px;font-weight:800;color:var(--green)">+$1,124.32</div>
+        <div style="font-size:12px;color:var(--green);margin-top:2px">+1.35% today</div>
+      </div>
+    </div>
+    <div class="bv-grid">
+      <div>
+        <div class="bv-item-label">Invested</div>
+        <div class="bv-item-val">$78,071.22</div>
+      </div>
+      <div>
+        <div class="bv-item-label">Unrealised gain</div>
+        <div class="bv-item-val" style="color:var(--green)">+$6,241.18</div>
+      </div>
+      <div>
+        <div class="bv-item-label">Dividend income</div>
+        <div class="bv-item-val" style="color:var(--gold)">$842.60</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO STATS -->
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-top" style="background:var(--green)"></div>
+      <div class="stat-label">Best performer</div>
+      <div class="stat-val" style="color:var(--green)">NVDA</div>
+      <div class="stat-delta up">+42.1% return</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top" style="background:var(--red)"></div>
+      <div class="stat-label">Worst performer</div>
+      <div class="stat-val" style="color:var(--red)">PFE</div>
+      <div class="stat-delta dn">-14.2% return</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top" style="background:var(--accent)"></div>
+      <div class="stat-label">Largest position</div>
+      <div class="stat-val">AAPL</div>
+      <div class="stat-delta" style="color:var(--muted)">22.5% of portfolio</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top" style="background:var(--gold)"></div>
+      <div class="stat-label">Beta (risk)</div>
+      <div class="stat-val" style="color:var(--gold)">1.24</div>
+      <div class="stat-delta" style="color:var(--muted)">Moderate risk</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top" style="background:var(--purple)"></div>
+      <div class="stat-label">Sharpe ratio</div>
+      <div class="stat-val" style="color:var(--purple)">1.87</div>
+      <div class="stat-delta up">Strong risk-adj return</div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <div>
+      <!-- PERFORMANCE CHART -->
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <div>
+            <div class="card-title">Portfolio Performance</div>
+            <div class="card-sub">vs S&P 500 benchmark</div>
+          </div>
+          <div class="tabs">
+            <div class="tab active" onclick="switchTab(this,'1M')">1M</div>
+            <div class="tab" onclick="switchTab(this,'3M')">3M</div>
+            <div class="tab" onclick="switchTab(this,'6M')">6M</div>
+            <div class="tab" onclick="switchTab(this,'1Y')">1Y</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="perfChart" role="img" aria-label="Portfolio performance chart vs S&P 500"></canvas>
+          <div class="chart-glow"></div>
+        </div>
+        <div style="display:flex;gap:20px;font-size:12px;color:var(--muted);margin-top:.75rem">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:2px;background:var(--accent);display:inline-block;border-radius:2px"></span>My portfolio</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:2px;background:rgba(255,255,255,0.2);display:inline-block;border-radius:2px;border-top:2px dashed rgba(255,255,255,0.2);height:0"></span>S&P 500</span>
+        </div>
+      </div>
+
+      <!-- HOLDINGS TABLE -->
+      <div class="card holdings-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <div>
+            <div class="card-title">Holdings</div>
+            <div class="card-sub">8 positions · click to view details</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <select style="background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-radius:8px;color:var(--muted);padding:5px 12px;font-size:12px;outline:none;font-family:var(--font)">
+              <option>Sort: Value ↓</option>
+              <option>Sort: Gain % ↓</option>
+              <option>Sort: AI Signal</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th class="r">Shares</th>
+              <th class="r">Avg cost</th>
+              <th class="r">Current</th>
+              <th class="r">Value</th>
+              <th class="r">P&L</th>
+              <th class="r">AI Signal</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- ALLOCATION DONUT -->
+      <div class="side-card">
+        <div class="s-label">Allocation</div>
+        <div class="donut-wrap">
+          <canvas id="donutChart" width="160" height="160" role="img" aria-label="Portfolio allocation donut chart"></canvas>
+          <div class="donut-center">
+            <div class="donut-val">8</div>
+            <div class="donut-lbl">positions</div>
+          </div>
+        </div>
+        <div class="alloc-list" id="allocList"></div>
+      </div>
+
+      <!-- RISK SCORE -->
+      <div class="side-card">
+        <div class="s-label">Risk assessment</div>
+        <div class="risk-wrap">
+          <div class="risk-labels"><span>Low</span><span>Medium</span><span>High</span></div>
+          <div class="risk-bar"><div class="risk-thumb" style="left:55%"></div></div>
+        </div>
+        <div class="risk-score">55</div>
+        <div class="risk-lbl" style="margin-bottom:1rem">Moderate risk</div>
+        <div class="perf-row"><span class="perf-label">Tech</span><div class="perf-bar-bg"><div class="perf-bar-fill" style="width:72%;background:var(--accent)"></div></div><span class="perf-val" style="color:var(--accent)">72%</span></div>
+        <div class="perf-row"><span class="perf-label">Health</span><div class="perf-bar-bg"><div class="perf-bar-fill" style="width:14%;background:var(--green)"></div></div><span class="perf-val" style="color:var(--green)">14%</span></div>
+        <div class="perf-row"><span class="perf-label">Energy</span><div class="perf-bar-bg"><div class="perf-bar-fill" style="width:9%;background:var(--gold)"></div></div><span class="perf-val" style="color:var(--gold)">9%</span></div>
+        <div class="perf-row"><span class="perf-label">Other</span><div class="perf-bar-bg"><div class="perf-bar-fill" style="width:5%;background:var(--muted)"></div></div><span class="perf-val" style="color:var(--muted)">5%</span></div>
+      </div>
+
+      <!-- AI INSIGHTS -->
+      <div class="side-card">
+        <div class="s-label">AI insights</div>
+        <div class="insight-item" style="border-color:rgba(0,245,160,0.15)">
+          <div class="insight-tag" style="color:var(--green)">✦ Opportunity</div>
+          <div class="insight-text">NVDA is up 42% — consider taking partial profits to rebalance tech exposure.</div>
+        </div>
+        <div class="insight-item" style="border-color:rgba(255,209,102,0.15)">
+          <div class="insight-tag" style="color:var(--gold)">⚠ Concentration risk</div>
+          <div class="insight-text">72% in tech sector. Diversifying into healthcare or bonds could reduce volatility.</div>
+        </div>
+        <div class="insight-item" style="border-color:rgba(255,78,106,0.15)">
+          <div class="insight-tag" style="color:var(--red)">↓ Watch</div>
+          <div class="insight-text">PFE has declined 14.2%. AI model signals continued weakness — review position.</div>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div class="side-card">
+        <div class="s-label">Recent activity</div>
+        <div id="activity"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-glow"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── DATA ──────────────────────────────────────────────
+const HOLDINGS=[
+  {sym:'AAPL',name:'Apple Inc.',shares:100,cost:152.30,price:189.42,sig:'buy',color:'#4f8eff'},
+  {sym:'NVDA',name:'NVIDIA Corp.',shares:20,cost:615.00,price:875.40,sig:'buy',color:'#00f5a0'},
+  {sym:'MSFT',name:'Microsoft',shares:35,cost:380.10,price:415.10,sig:'buy',color:'#7b5ea7'},
+  {sym:'TSLA',name:'Tesla Inc.',shares:40,cost:262.80,price:245.30,sig:'sell',color:'#ff4e6a'},
+  {sym:'GOOGL',name:'Alphabet',shares:50,cost:158.40,price:175.80,sig:'buy',color:'#ffd166'},
+  {sym:'AMZN',name:'Amazon',shares:30,cost:196.20,price:198.60,sig:'hold',color:'#c084fc'},
+  {sym:'PFE',name:'Pfizer',shares:200,cost:31.90,price:27.40,sig:'sell',color:'#f97316'},
+  {sym:'XOM',name:'Exxon Mobil',shares:60,cost:112.40,price:118.20,sig:'hold',color:'#38bdf8'},
+]
+
+const TICKER_DATA=[...HOLDINGS,...HOLDINGS]
+document.getElementById('tickerTrack').innerHTML=TICKER_DATA.map(s=>{
+  const chg=((s.price-s.cost)/s.cost*100).toFixed(2)
+  const dir=chg>=0?'up':'dn';const sign=chg>=0?'+':''
+  return`<span class="tick"><span class="tick-sym">${s.sym}</span><span style="color:var(--text)">$${s.price.toFixed(2)}</span><span class="${dir}">${sign}${chg}%</span></span>`
+}).join('')
+
+// ── HOLDINGS TABLE ──────────────────────────────────────────────
+document.getElementById('holdingsBody').innerHTML=HOLDINGS.map(h=>{
+  const value=h.shares*h.price
+  const pl=h.shares*(h.price-h.cost)
+  const plPct=((h.price-h.cost)/h.cost*100).toFixed(2)
+  const isUp=pl>=0
+  const sigClass=h.sig==='buy'?'ai-buy':h.sig==='sell'?'ai-sell':'ai-hold'
+  const chgClass=isUp?'chg-up':'chg-dn'
+  return`<tr>
+    <td>
+      <div style="display:flex;align-items:center">
+        <div class="sym-badge" style="background:${h.color}18;color:${h.color};border:1px solid ${h.color}30">${h.sym.slice(0,2)}</div>
+        <div><div class="stock-sym">${h.sym}</div><div class="stock-name">${h.name}</div></div>
+      </div>
+    </td>
+    <td class="r mono">${h.shares}</td>
+    <td class="r mono">$${h.cost.toFixed(2)}</td>
+    <td class="r mono">$${h.price.toFixed(2)}</td>
+    <td class="r"><span class="mono" style="font-weight:600">$${value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></td>
+    <td class="r">
+      <div class="${isUp?'up':'dn'}" style="font-family:var(--mono);font-size:12px;font-weight:700">${isUp?'+':''}$${Math.abs(pl).toFixed(0)}</div>
+      <div><span class="chg-pill ${chgClass}" style="margin-top:3px;display:inline-flex">${isUp?'▲':'▼'} ${Math.abs(plPct)}%</span></div>
+    </td>
+    <td class="r"><span class="ai-tag ${sigClass}">${h.sig}</span></td>
+  </tr>`
+}).join('')
+
+// ── PERFORMANCE CHART ──────────────────────────────────────────────
+let perfChart=null
+function genPerfData(days){
+  const labels=[],portfolio=[],sp500=[]
+  const now=new Date();let p=78000,s=78000
+  for(let i=days;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i)
+    labels.push(d.toLocaleDateString('en-US',{month:'short',day:'numeric'}))
+    p+=(Math.random()-0.47)*p*0.012
+    s+=(Math.random()-0.49)*s*0.009
+    portfolio.push(+p.toFixed(2))
+    sp500.push(+s.toFixed(2))
+  }
+  return{labels,portfolio,sp500}
+}
+
+function drawPerfChart(days){
+  const {labels,portfolio,sp500}=genPerfData(days)
+  if(perfChart)perfChart.destroy()
+  perfChart=new Chart(document.getElementById('perfChart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Portfolio',data:portfolio,borderColor:'#4f8eff',backgroundColor:'rgba(79,142,255,0.07)',borderWidth:2.5,pointRadius:0,tension:0.4,fill:true},
+      {label:'S&P 500',data:sp500,borderColor:'rgba(255,255,255,0.2)',borderDash:[5,4],borderWidth:1.5,pointRadius:0,tension:0.4,fill:false},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,
+        backgroundColor:'rgba(10,14,26,0.92)',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,
+        titleColor:'rgba(200,210,255,0.6)',bodyColor:'#e8eeff',padding:10,cornerRadius:8,
+        callbacks:{label:ctx=>ctx.dataset.label+': $'+ctx.raw.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}}},
+      scales:{
+        x:{ticks:{maxTicksLimit:6,font:{size:10,family:'Inter'},color:'rgba(200,210,255,0.3)'},grid:{color:'rgba(255,255,255,0.03)'},border:{display:false}},
+        y:{ticks:{callback:v=>'$'+Math.round(v/1000)+'k',font:{size:10,family:'Inter'},color:'rgba(200,210,255,0.3)'},grid:{color:'rgba(255,255,255,0.03)'},border:{display:false}}
+      }
+    }
+  })
+}
+drawPerfChart(30)
+
+function switchTab(el,period){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active')})
+  el.classList.add('active')
+  const days={['1M']:30,['3M']:90,['6M']:180,['1Y']:365}
+  drawPerfChart(days[period])
+}
+
+// ── DONUT CHART ──────────────────────────────────────────────
+const totalVal=HOLDINGS.reduce((a,h)=>a+h.shares*h.price,0)
+const allocData=HOLDINGS.map(h=>({sym:h.sym,val:h.shares*h.price,color:h.color,pct:((h.shares*h.price/totalVal)*100).toFixed(1)}))
+
+new Chart(document.getElementById('donutChart'),{
+  type:'doughnut',
+  data:{
+    labels:allocData.map(a=>a.sym),
+    datasets:[{data:allocData.map(a=>a.val),backgroundColor:allocData.map(a=>a.color+'cc'),borderColor:allocData.map(a=>a.color+'44'),borderWidth:1,hoverOffset:6}]
+  },
+  options:{responsive:false,cutout:'68%',
+    plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(10,14,26,0.92)',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,padding:8,cornerRadius:8,
+      callbacks:{label:ctx=>`${ctx.label}: ${allocData[ctx.dataIndex].pct}%`}}}}
+})
+
+document.getElementById('allocList').innerHTML=allocData.slice(0,5).map(a=>`
+  <div class="alloc-row">
+    <div class="alloc-dot" style="background:${a.color}"></div>
+    <span class="alloc-name">${a.sym}</span>
+    <span class="alloc-pct" style="color:${a.color}">${a.pct}%</span>
+    <div class="alloc-bar-bg"><div class="alloc-bar-fill" style="width:${a.pct}%;background:${a.color}"></div></div>
+  </div>`).join('')
+
+// ── RECENT ACTIVITY ──────────────────────────────────────────────
+const activity=[
+  {icon:'🟢',title:'Bought NVDA',sub:'20 shares @ $615.00',val:'+$12,300',valCol:'var(--green)',time:'3 days ago'},
+  {icon:'🔴',title:'Sold NFLX',sub:'15 shares @ $621.40',val:'+$9,321',valCol:'var(--green)',time:'1 week ago'},
+  {icon:'💰',title:'Dividend received',sub:'AAPL quarterly dividend',val:'+$92.00',valCol:'var(--gold)',time:'2 weeks ago'},
+  {icon:'🟢',title:'Bought AMZN',sub:'30 shares @ $196.20',val:'+$5,886',valCol:'var(--green)',time:'1 month ago'},
+  {icon:'🔴',title:'Sold AMD',sub:'50 shares @ $148.20',val:'+$7,410',valCol:'var(--green)',time:'1 month ago'},
+]
+document.getElementById('activity').innerHTML=activity.map(a=>`
+  <div class="activity-item">
+    <div class="act-icon" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07)">${a.icon}</div>
+    <div style="flex:1">
+      <div class="act-title">${a.title}</div>
+      <div class="act-sub">${a.sub} · ${a.time}</div>
+    </div>
+    <div class="act-val" style="color:${a.valCol}">${a.val}</div>
+  </div>`).join('')
+</script>
+</body>
+</html>

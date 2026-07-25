@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>StockSight AI — Markets</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="market.css">
+</head>
+<body>
+
+<div class="bg">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+</div>
+<div class="grid-lines"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">📈</div>
+    StockSight<span style="color:var(--accent)"> AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="market.html" class="nav-link active">Markets</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="signals.html" class="nav-link">Signals</a>
+    <a href="learn.html" class="nav-link">Learn</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-accent">Get started free</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">LIVE</div>
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <div class="page-title">Global <span>Markets</span></div>
+      <div class="page-sub">Real-time data · AI signals · Sector heatmap</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="live-badge"><div class="live-dot"></div> Market open</div>
+      <div style="font-size:12px;color:var(--muted);font-family:var(--mono)" id="clock"></div>
+    </div>
+  </div>
+
+  <!-- GLOBAL INDICES -->
+  <div class="indices" id="indices"></div>
+
+  <!-- CRYPTO STRIP -->
+  <div class="crypto-strip" id="cryptoStrip"></div>
+
+  <!-- TWO COL: HEATMAP + FEAR/GREED -->
+  <div class="two-col">
+    <div class="heatmap-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Sector Heatmap</div>
+          <div class="card-sub">S&P 500 sectors · % change today · hover to inspect</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:11px;color:var(--muted);align-items:center">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:rgba(0,245,160,0.5);display:inline-block"></span>Gaining</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:rgba(255,78,106,0.5);display:inline-block"></span>Losing</span>
+        </div>
+      </div>
+      <div class="heatmap-grid" id="heatmap"></div>
+    </div>
+
+    <div class="fg-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Fear & Greed Index</div>
+          <div class="card-sub">CNN composite sentiment score</div>
+        </div>
+      </div>
+
+      <!-- GAUGE SVG -->
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 200 110" width="200" height="110" class="gauge-bg" role="img" aria-label="Fear and greed gauge showing 68 - Greed">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#ff4e6a"/>
+              <stop offset="25%" style="stop-color:#ff8c42"/>
+              <stop offset="50%" style="stop-color:#ffd166"/>
+              <stop offset="75%" style="stop-color:#7bed9f"/>
+              <stop offset="100%" style="stop-color:#00f5a0"/>
+            </linearGradient>
+          </defs>
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+          <text x="20" y="115" fill="rgba(200,210,255,0.4)" font-size="9" font-family="Inter">Fear</text>
+          <text x="155" y="115" fill="rgba(200,210,255,0.4)" font-size="9" font-family="Inter">Greed</text>
+          <!-- needle -->
+          <line id="needle" x1="100" y1="100" x2="100" y2="30" stroke="white" stroke-width="2.5" stroke-linecap="round" transform="rotate(-28 100 100)"/>
+          <circle cx="100" cy="100" r="5" fill="white" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="gauge-val" style="color:var(--green)">68</div>
+      <div class="gauge-label" style="color:var(--green);margin-bottom:1rem">Greed</div>
+
+      <div class="fg-row"><span class="fg-key">Market Momentum</span><span class="fg-val-text up">Greed</span></div>
+      <div class="fg-row"><span class="fg-key">Stock Strength</span><span class="fg-val-text up">Greed</span></div>
+      <div class="fg-row"><span class="fg-key">Put/Call Ratio</span><span class="fg-val-text" style="color:var(--gold)">Neutral</span></div>
+      <div class="fg-row"><span class="fg-key">Safe Haven Demand</span><span class="fg-val-text dn">Fear</span></div>
+      <div class="fg-row"><span class="fg-key">Junk Bond Demand</span><span class="fg-val-text up">Greed</span></div>
+      <div class="fg-row"><span class="fg-key">Prev. week score</span><span class="fg-val-text mono">59 — Neutral</span></div>
+    </div>
+  </div>
+
+  <!-- TOP MOVERS -->
+  <div class="movers-grid">
+    <div class="mover-card gainers">
+      <div class="card-header" style="margin-bottom:.8rem">
+        <div><div class="card-title" style="color:var(--green)">▲ Top Gainers</div><div class="card-sub">Biggest % movers today</div></div>
+      </div>
+      <div id="gainers"></div>
+    </div>
+    <div class="mover-card losers">
+      <div class="card-header" style="margin-bottom:.8rem">
+        <div><div class="card-title" style="color:var(--red)">▼ Top Losers</div><div class="card-sub">Biggest % drops today</div></div>
+      </div>
+      <div id="losers"></div>
+    </div>
+  </div>
+
+  <!-- MARKET TABLE -->
+  <div class="table-card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">All Stocks</div>
+        <div class="card-sub">AI signals updated every 15 minutes</div>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-pill on" onclick="setFilter(this,'all')">All</div>
+      <div class="filter-pill off" onclick="setFilter(this,'buy')">AI Buy</div>
+      <div class="filter-pill off" onclick="setFilter(this,'sell')">AI Sell</div>
+      <div class="filter-pill off" onclick="setFilter(this,'hold')">Hold</div>
+      <div class="filter-pill off" onclick="setFilter(this,'tech')">Tech</div>
+      <div class="filter-pill off" onclick="setFilter(this,'energy')">Energy</div>
+      <input class="search-input" placeholder="Search ticker…" oninput="filterTable(this.value)"/>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Stock</th>
+          <th class="r">Price</th>
+          <th class="r">Change</th>
+          <th class="r">Volume</th>
+          <th class="r">Mkt Cap</th>
+          <th class="r">AI Signal</th>
+          <th class="r">52w Range</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer-glow"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── DATA ──────────────────────────────────────────────
+const INDICES=[
+  {name:'S&P 500',val:'5,432.10',chg:+0.82,color:'var(--green)'},
+  {name:'NASDAQ',val:'17,891.22',chg:+1.14,color:'var(--green)'},
+  {name:'DOW JONES',val:'39,142.00',chg:+0.31,color:'var(--green)'},
+  {name:'RUSSELL 2K',val:'2,043.50',chg:-0.24,color:'var(--red)'},
+  {name:'VIX',val:'14.82',chg:-3.10,color:'var(--green)'},
+]
+
+const SECTORS=[
+  {n:'Technology',chg:+2.14,vol:'$48B'},
+  {n:'Healthcare',chg:+0.87,vol:'$21B'},
+  {n:'Financials',chg:+1.23,vol:'$33B'},
+  {n:'Energy',chg:-1.44,vol:'$18B'},
+  {n:'Consumer',chg:+0.56,vol:'$15B'},
+  {n:'Industrials',chg:-0.32,vol:'$12B'},
+  {n:'Materials',chg:+0.91,vol:'$8B'},
+  {n:'Utilities',chg:-0.67,vol:'$6B'},
+]
+
+const CRYPTOS=[
+  {sym:'BTC',name:'Bitcoin',icon:'₿',price:'67,842',chg:+2.34,color:'#F7931A'},
+  {sym:'ETH',name:'Ethereum',icon:'Ξ',price:'3,541',chg:+1.87,color:'#627EEA'},
+  {sym:'BNB',name:'Binance',icon:'B',price:'412',chg:-0.54,color:'#F3BA2F'},
+  {sym:'SOL',name:'Solana',icon:'◎',price:'188',chg:+4.21,color:'#9945FF'},
+  {sym:'XRP',name:'Ripple',icon:'✕',price:'0.62',chg:-1.03,color:'#00AAE4'},
+  {sym:'ADA',name:'Cardano',icon:'₳',price:'0.48',chg:+0.78,color:'#0033AD'},
+]
+
+const STOCKS=[
+  {sym:'AAPL',name:'Apple Inc.',sector:'tech',price:189.42,chg:+1.24,vol:'58.2M',cap:'2.94T',sig:'buy',low:142,high:199},
+  {sym:'MSFT',name:'Microsoft Corp.',sector:'tech',price:415.10,chg:+1.53,vol:'22.1M',cap:'3.08T',sig:'buy',low:309,high:430},
+  {sym:'NVDA',name:'NVIDIA Corp.',sector:'tech',price:875.40,chg:+3.21,vol:'41.5M',cap:'2.15T',sig:'buy',low:404,high:974},
+  {sym:'TSLA',name:'Tesla Inc.',sector:'tech',price:245.30,chg:-2.11,vol:'88.3M',cap:'0.78T',sig:'sell',low:138,high:278},
+  {sym:'GOOGL',name:'Alphabet Inc.',sector:'tech',price:175.80,chg:+0.87,vol:'24.8M',cap:'2.18T',sig:'buy',low:120,high:191},
+  {sym:'META',name:'Meta Platforms',sector:'tech',price:520.20,chg:+0.95,vol:'15.4M',cap:'1.32T',sig:'buy',low:274,high:542},
+  {sym:'AMZN',name:'Amazon.com',sector:'tech',price:198.60,chg:-0.43,vol:'35.1M',cap:'2.07T',sig:'hold',low:118,high:201},
+  {sym:'AMD',name:'Adv. Micro Dev.',sector:'tech',price:162.40,chg:+2.34,vol:'52.7M',cap:'0.26T',sig:'buy',low:93,high:227},
+  {sym:'XOM',name:'Exxon Mobil',sector:'energy',price:118.20,chg:-0.78,vol:'19.3M',cap:'0.47T',sig:'hold',low:95,high:123},
+  {sym:'CVX',name:'Chevron Corp.',sector:'energy',price:155.40,chg:-1.10,vol:'12.4M',cap:'0.29T',sig:'sell',low:136,high:172},
+  {sym:'JPM',name:'JPMorgan Chase',sector:'finance',price:198.30,chg:+0.54,vol:'10.8M',cap:'0.57T',sig:'buy',low:135,high:205},
+  {sym:'BAC',name:'Bank of America',sector:'finance',price:39.50,chg:+0.88,vol:'44.2M',cap:'0.31T',sig:'hold',low:24,high:44},
+  {sym:'JNJ',name:'Johnson & Johnson',sector:'health',price:152.10,chg:+0.22,vol:'8.6M',cap:'0.36T',sig:'hold',low:143,high:175},
+  {sym:'PFE',name:'Pfizer Inc.',sector:'health',price:27.40,chg:-1.44,vol:'30.1M',cap:'0.15T',sig:'sell',low:25,high:47},
+  {sym:'WMT',name:'Walmart Inc.',sector:'consumer',price:68.30,chg:+0.61,vol:'14.2M',cap:'0.55T',sig:'buy',low:48,high:72},
+]
+
+let currentFilter='all', currentSearch=''
+
+// ── CLOCK ──────────────────────────────────────────────
+function tick(){
+  const d=new Date()
+  document.getElementById('clock').textContent=
+    d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' EST'
+}
+tick(); setInterval(tick,1000)
+
+// ── TICKER TAPE ──────────────────────────────────────────────
+const tickerStocks=[...STOCKS,...STOCKS]
+document.getElementById('tickerTrack').innerHTML=tickerStocks.map(s=>{
+  const dir=s.chg>=0?'up':'dn';const sign=s.chg>=0?'+':''
+  return`<span class="tick"><span class="tick-sym">${s.sym}</span><span style="color:var(--text)">$${s.price.toFixed(2)}</span><span class="${dir}">${sign}${s.chg}%</span></span>`
+}).join('')
+
+// ── INDICES ──────────────────────────────────────────────
+document.getElementById('indices').innerHTML=INDICES.map(idx=>`
+  <div class="idx-card">
+    <div class="top-bar" style="background:${idx.color};opacity:0.6"></div>
+    <div class="idx-name">${idx.name}</div>
+    <div class="idx-val">${idx.val}</div>
+    <div class="idx-chg" style="color:${idx.color}">${idx.chg>=0?'+':''}${idx.chg}%</div>
+  </div>`).join('')
+
+// ── CRYPTO STRIP ──────────────────────────────────────────────
+document.getElementById('cryptoStrip').innerHTML=CRYPTOS.map(c=>`
+  <div class="crypto-item">
+    <div class="crypto-icon" style="background:${c.color}22;border:1px solid ${c.color}44;color:${c.color}">${c.icon}</div>
+    <div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="crypto-sym">${c.sym}</span>
+        <span class="crypto-price">$${c.price}</span>
+      </div>
+      <div class="crypto-chg" style="color:${c.chg>=0?'var(--green)':'var(--red)'}">${c.chg>=0?'+':''}${c.chg}%</div>
+    </div>
+  </div>`).join('')
+
+// ── HEATMAP ──────────────────────────────────────────────
+document.getElementById('heatmap').innerHTML=SECTORS.map(s=>{
+  const isUp=s.chg>=0
+  const intensity=Math.min(Math.abs(s.chg)/3,1)
+  const bg=isUp
+    ?`rgba(0,245,160,${0.08+intensity*0.2})`
+    :`rgba(255,78,106,${0.08+intensity*0.2})`
+  const border=isUp
+    ?`rgba(0,245,160,${0.15+intensity*0.25})`
+    :`rgba(255,78,106,${0.15+intensity*0.25})`
+  const col=isUp?'var(--green)':'var(--red)'
+  return`<div class="heat-tile" style="background:${bg};border:1px solid ${border};box-shadow:0 4px 20px ${isUp?'rgba(0,245,160,0.08)':'rgba(255,78,106,0.08)'}">
+    <div class="heat-name" style="color:${col}">${s.n}</div>
+    <div>
+      <div class="heat-chg" style="color:${col}">${s.chg>=0?'+':''}${s.chg}%</div>
+      <div class="heat-vol">${s.vol} vol</div>
+    </div>
+  </div>`
+}).join('')
+
+// ── TOP MOVERS ──────────────────────────────────────────────
+const sorted=[...STOCKS].sort((a,b)=>b.chg-a.chg)
+const gainers=sorted.slice(0,4)
+const losers=[...STOCKS].sort((a,b)=>a.chg-b.chg).slice(0,4)
+
+function moverRow(s,col){
+  const initials=s.sym.slice(0,2)
+  const bg=col==='var(--green)'?'rgba(0,245,160,0.1)':'rgba(255,78,106,0.1)'
+  return`<div class="mover-row">
+    <div class="mover-left">
+      <div class="mover-avatar" style="background:${bg};color:${col}">${initials}</div>
+      <div><div class="mover-sym">${s.sym}</div><div class="mover-name">${s.name.split(' ').slice(0,2).join(' ')}</div></div>
+    </div>
+    <div>
+      <div class="mover-price">$${s.price.toFixed(2)}</div>
+      <div class="mover-chg" style="color:${col}">${s.chg>=0?'+':''}${s.chg}%</div>
+    </div>
+  </div>`
+}
+document.getElementById('gainers').innerHTML=gainers.map(s=>moverRow(s,'var(--green)')).join('')
+document.getElementById('losers').innerHTML=losers.map(s=>moverRow(s,'var(--red)')).join('')
+
+// ── TABLE ──────────────────────────────────────────────
+function renderTable(){
+  const rows=STOCKS.filter(s=>{
+    const matchFilter=currentFilter==='all'||s.sig===currentFilter||s.sector===currentFilter
+    const matchSearch=!currentSearch||s.sym.toLowerCase().includes(currentSearch)||s.name.toLowerCase().includes(currentSearch)
+    return matchFilter&&matchSearch
+  })
+
+  document.getElementById('tableBody').innerHTML=rows.map((s,i)=>{
+    const sigClass=s.sig==='buy'?'ai-buy':s.sig==='sell'?'ai-sell':'ai-hold'
+    const chgClass=s.chg>=0?'chg-up':'chg-dn'
+    const rangePos=Math.round(((s.price-s.low)/(s.high-s.low))*100)
+    return`<tr>
+      <td style="color:var(--muted);font-size:12px">${i+1}</td>
+      <td><div class="stock-sym">${s.sym}</div><div class="stock-name">${s.name}</div></td>
+      <td class="r mono">$${s.price.toFixed(2)}</td>
+      <td class="r"><span class="chg-pill ${chgClass}">${s.chg>=0?'▲':'▼'} ${Math.abs(s.chg)}%</span></td>
+      <td class="r" style="color:var(--muted);font-family:var(--mono);font-size:12px">${s.vol}</td>
+      <td class="r" style="font-family:var(--mono);font-size:12px">$${s.cap}</td>
+      <td class="r"><span class="ai-badge ${sigClass}">${s.sig}</span></td>
+      <td class="r" style="min-width:90px">
+        <div style="font-size:10px;color:var(--muted);display:flex;justify-content:space-between"><span>$${s.low}</span><span>$${s.high}</span></div>
+        <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:3px;position:relative">
+          <div style="height:3px;border-radius:2px;background:var(--accent);width:${rangePos}%"></div>
+        </div>
+      </td>
+    </tr>`
+  }).join('')
+}
+
+function setFilter(el,val){
+  document.querySelectorAll('.filter-pill').forEach(p=>{p.classList.remove('on');p.classList.add('off')})
+  el.classList.remove('off');el.classList.add('on')
+  currentFilter=val;renderTable()
+}
+
+function filterTable(val){currentSearch=val.toLowerCase();renderTable()}
+
+renderTable()
+</script>
+</body>
+</html>

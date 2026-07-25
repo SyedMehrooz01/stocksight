@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>StockSight AI — Learn</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<div class="bg"><div class="bg-orb orb1"></div><div class="bg-orb orb2"></div><div class="bg-orb orb3"></div></div>
+<div class="grid-lines"></div>
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">📈</div>StockSight<span style="color:var(--accent)"> AI</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="market.html" class="nav-link">Markets</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="signals.html" class="nav-link">Signals</a>
+    <a href="learn.html" class="nav-link active">Learn</a>
+  </div>
+  <div class="nav-right"><button class="btn-ghost">Log in</button><button class="btn-accent">Get started free</button></div>
+</nav>
+<div class="ticker"><div class="ticker-label">LIVE</div><div class="ticker-track" id="tickerTrack"></div></div>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="page-header">
+    <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 14px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.2);border-radius:100px;font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem">🎓 Learning Hub</div>
+    <div class="page-title">Learn to <span>invest smarter</span></div>
+    <p class="page-sub">From stock market basics to advanced ML-powered strategies — learn at your own pace with AI guidance.</p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="learn-search">
+    <input placeholder="Search courses, glossary, topics…"/>
+    <button>Search</button>
+  </div>
+
+  <!-- CATEGORY PILLS -->
+  <div class="cat-pills">
+    <div class="cat-pill on" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">All topics</div>
+    <div class="cat-pill off">📊 Basics</div>
+    <div class="cat-pill off">📈 Technical</div>
+    <div class="cat-pill off">🧠 AI & ML</div>
+    <div class="cat-pill off">💼 Strategy</div>
+    <div class="cat-pill off">🔒 Risk</div>
+    <div class="cat-pill off">📰 News</div>
+  </div>
+
+  <!-- PROGRESS BANNER -->
+  <div class="progress-banner">
+    <div class="prog-avatar">🚀</div>
+    <div class="prog-info">
+      <div class="prog-name">Your learning progress</div>
+      <div class="prog-sub">3 courses in progress · 1 completed · keep going!</div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-labels"><span>Beginner</span><span>35% complete</span><span>Expert</span></div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill"></div></div>
+    </div>
+    <div>
+      <div class="prog-xp">1,240</div>
+      <div class="prog-xp-label">XP earned</div>
+    </div>
+  </div>
+
+  <!-- FEATURED COURSE -->
+  <div class="featured">
+    <div class="feat-3d">🧠</div>
+    <div class="feat-badge">⭐ Featured course</div>
+    <div class="feat-title">How AI predicts stock prices</div>
+    <div class="feat-sub">A complete guide to understanding LSTM neural networks, how they're trained on historical data, and how to interpret confidence scores to make smarter investment decisions.</div>
+    <div class="feat-meta">
+      <div class="feat-meta-item">🕐 <span>4.5 hours</span></div>
+      <div class="feat-meta-item">📚 <span>12 lessons</span></div>
+      <div class="feat-meta-item">🎯 <span>Intermediate</span></div>
+      <div class="feat-meta-item">⭐ <span>4.9 (2,140 ratings)</span></div>
+      <div class="feat-meta-item">👥 <span>8,320 enrolled</span></div>
+    </div>
+    <div class="feat-actions">
+      <button class="btn-start">▶ Start learning</button>
+      <button class="btn-preview">Preview course</button>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="section-title">All Courses</div>
+  <div class="section-sub">Structured lessons from zero to professional trader</div>
+  <div class="course-grid" id="courseGrid"></div>
+
+  <!-- BOTTOM LAYOUT -->
+  <div class="bottom-layout">
+    <div>
+      <!-- GLOSSARY -->
+      <div class="section-title">Trading glossary</div>
+      <div class="section-sub">Key terms every investor should know</div>
+      <div class="glossary-grid" id="glossary"></div>
+
+      <!-- DAILY CHALLENGE -->
+      <div class="challenge-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">🔥 Daily challenge</div>
+            <div style="font-size:16px;font-weight:700">What does RSI above 70 indicate?</div>
+          </div>
+          <div style="font-family:var(--mono);font-size:22px;font-weight:800;color:var(--gold)">+50 XP</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="quizOptions"></div>
+        <div style="margin-top:.75rem;font-size:11px;color:var(--muted)">⏱ 847 people answered today</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <!-- LEADERBOARD -->
+      <div class="card">
+        <div class="s-label">🏆 Leaderboard</div>
+        <div id="leaderboard"></div>
+        <div style="margin-top:12px;padding:10px;background:rgba(79,142,255,0.06);border:1px solid rgba(79,142,255,0.15);border-radius:10px;font-size:12px;text-align:center">
+          <span style="color:var(--muted)">Your rank: </span><span style="font-family:var(--mono);font-weight:700;color:var(--accent)">#24</span>
+          <span style="color:var(--muted)"> · </span><span style="color:var(--muted)">1,240 XP</span>
+        </div>
+      </div>
+
+      <!-- LEARNING PATH -->
+      <div class="card">
+        <div class="s-label">Your learning path</div>
+        <div id="learningPath"></div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="card">
+        <div class="s-label">🎖 Achievements</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="achievements"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer-glow"></div>
+
+<script>
+const COURSES=[
+  {icon:'📊',level:'Beginner',levelCol:'var(--green)',tag:'Free',tagBg:'rgba(0,245,160,0.1)',tagCol:'var(--green)',title:'Stock Market 101',desc:'Understand how markets work, what stocks are, and how prices move.',meta:['2.5 hrs','8 lessons','4.8 ⭐'],prog:100,accent:'var(--green)'},
+  {icon:'📈',level:'Beginner',levelCol:'var(--green)',tag:'Free',tagBg:'rgba(0,245,160,0.1)',tagCol:'var(--green)',title:'Reading charts & candlesticks',desc:'Learn to read price charts, patterns, and timeframes like a pro.',meta:['3 hrs','10 lessons','4.7 ⭐'],prog:60,accent:'var(--cyan)'},
+  {icon:'⚡',level:'Intermediate',levelCol:'var(--gold)',tag:'Pro',tagBg:'rgba(255,209,102,0.1)',tagCol:'var(--gold)',title:'Technical analysis deep dive',desc:'RSI, MACD, Bollinger Bands — master every indicator used by professionals.',meta:['5 hrs','16 lessons','4.9 ⭐'],prog:20,accent:'var(--gold)'},
+  {icon:'🧠',level:'Intermediate',levelCol:'var(--gold)',tag:'Pro',tagBg:'rgba(255,209,102,0.1)',tagCol:'var(--gold)',title:'AI & machine learning basics',desc:'Understand how LSTM models, neural networks, and prediction algorithms work.',meta:['4.5 hrs','12 lessons','4.9 ⭐'],prog:0,accent:'var(--purple)'},
+  {icon:'💼',level:'Advanced',levelCol:'var(--purple)',tag:'Pro',tagBg:'rgba(192,132,252,0.1)',tagCol:'var(--purple)',title:'Portfolio management strategy',desc:'Build and manage a diversified portfolio with risk management tools.',meta:['6 hrs','18 lessons','4.8 ⭐'],prog:0,accent:'var(--accent2)'},
+  {icon:'🔒',level:'Advanced',levelCol:'var(--purple)',tag:'Pro',tagBg:'rgba(192,132,252,0.1)',tagCol:'var(--purple)',title:'Risk management & hedging',desc:'Learn options, stop losses, and hedging strategies used by fund managers.',meta:['5.5 hrs','14 lessons','4.7 ⭐'],prog:0,accent:'var(--red)'},
+]
+
+document.getElementById('courseGrid').innerHTML=COURSES.map(c=>`
+  <div class="course-card">
+    <div class="cc-icon">${c.icon}</div>
+    <span class="cc-tag" style="background:${c.tagBg};color:${c.tagCol};border:1px solid ${c.tagCol}30">${c.tag}</span>
+    <div class="cc-level" style="color:${c.levelCol}">${c.level}</div>
+    <div class="cc-title">${c.title}</div>
+    <div class="cc-desc">${c.desc}</div>
+    <div class="cc-meta">${c.meta.map(m=>`<span>• ${m}</span>`).join('')}</div>
+    <div class="cc-progress"><div class="cc-progress-fill" style="width:${c.prog}%;background:${c.accent}"></div></div>
+    <div class="cc-progress-label"><span>${c.prog===100?'✓ Completed':c.prog>0?'In progress':'Not started'}</span><span style="color:${c.accent};font-family:var(--mono);font-size:10px">${c.prog}%</span></div>
+  </div>`).join('')
+
+const GLOSSARY=[
+  {term:'RSI (Relative Strength Index)',def:'Momentum oscillator measuring speed and change of price movements. Above 70 = overbought. Below 30 = oversold.'},
+  {term:'MACD',def:'Moving Average Convergence Divergence. Shows relationship between two moving averages. Crossovers signal buy/sell.'},
+  {term:'P/E Ratio',def:'Price-to-Earnings ratio. Compares stock price to annual earnings per share. Lower = potentially undervalued.'},
+  {term:'Market Cap',def:'Total value of a company\'s outstanding shares. Price × shares outstanding. Indicates company size.'},
+  {term:'Bollinger Bands',def:'Volatility bands placed above and below a moving average. Price touching upper band may signal overbought.'},
+  {term:'Moving Average',def:'Average price over a defined period (e.g. 50-day MA). Smooths price data and shows trend direction.'},
+  {term:'Bull / Bear Market',def:'Bull = rising market (optimism). Bear = falling market (pessimism). Typically defined as 20%+ move.'},
+  {term:'Short selling',def:'Borrowing shares to sell now, hoping to buy back cheaper later and profit from the price decline.'},
+]
+
+document.getElementById('glossary').innerHTML=GLOSSARY.map(g=>`
+  <div class="gloss-card">
+    <div class="gloss-term">${g.term}</div>
+    <div class="gloss-def">${g.def}</div>
+  </div>`).join('')
+
+// Quiz
+const opts=['Oversold','Overbought','Neutral','Bullish divergence']
+let answered=false
+document.getElementById('quizOptions').innerHTML=opts.map((o,i)=>`
+  <button onclick="answerQuiz(this,${i===1})" style="padding:10px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:var(--text);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);text-align:left;transition:all .2s">${o}</button>
+`).join('')
+
+function answerQuiz(el,correct){
+  if(answered)return;answered=true
+  el.style.background=correct?'rgba(0,245,160,0.12)':'rgba(255,78,106,0.12)'
+  el.style.borderColor=correct?'rgba(0,245,160,0.3)':'rgba(255,78,106,0.3)'
+  el.style.color=correct?'var(--green)':'var(--red)'
+  if(!correct){
+    document.querySelectorAll('#quizOptions button')[1].style.background='rgba(0,245,160,0.12)'
+    document.querySelectorAll('#quizOptions button')[1].style.borderColor='rgba(0,245,160,0.3)'
+    document.querySelectorAll('#quizOptions button')[1].style.color='var(--green)'
+  }
+}
+
+// Leaderboard
+const LEADERS=[
+  {name:'Sarah K.',xp:'4,820',rank:1,emoji:'👑',color:'#ffd166'},
+  {name:'Alex M.',xp:'4,210',rank:2,emoji:'🥈',color:'#94a3b8'},
+  {name:'Jordan L.',xp:'3,890',rank:3,emoji:'🥉',color:'#fb923c'},
+  {name:'Priya S.',xp:'2,940',rank:4,emoji:'',color:'var(--muted)'},
+  {name:'Carlos R.',xp:'2,510',rank:5,emoji:'',color:'var(--muted)'},
+]
+document.getElementById('leaderboard').innerHTML=LEADERS.map(l=>`
+  <div class="leader-row">
+    <span class="leader-rank" style="color:${l.color}">${l.rank}</span>
+    <div class="leader-avatar" style="background:${l.color}20;color:${l.color}">${l.name.split(' ').map(n=>n[0]).join('')}</div>
+    <span class="leader-name">${l.name}</span>
+    <span class="leader-xp">${l.xp}</span>
+    <span class="leader-badge">${l.emoji}</span>
+  </div>`).join('')
+
+// Learning Path
+const PATH=[
+  {title:'Stock Market 101',done:true,col:'var(--green)'},
+  {title:'Reading Charts',done:false,active:true,col:'var(--cyan)'},
+  {title:'Technical Analysis',done:false,col:'var(--gold)'},
+  {title:'AI & ML Basics',done:false,col:'var(--purple)'},
+  {title:'Portfolio Strategy',done:false,col:'var(--accent2)'},
+]
+document.getElementById('learningPath').innerHTML=PATH.map((p,i)=>`
+  <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:${i<PATH.length-1?'0':'0'}">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+      <div style="width:24px;height:24px;border-radius:50%;background:${p.done?p.col:p.active?'rgba(255,255,255,0.08)':'rgba(255,255,255,0.04)'};border:2px solid ${p.done||p.active?p.col:'rgba(255,255,255,0.1)'};display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0">${p.done?'✓':p.active?'▶':''}</div>
+      ${i<PATH.length-1?`<div style="width:1px;height:28px;background:rgba(255,255,255,0.07);margin:4px 0"></div>`:''}
+    </div>
+    <div style="padding-bottom:${i<PATH.length-1?'0':'0'}">
+      <div style="font-size:12px;font-weight:${p.active?700:500};color:${p.done?p.col:p.active?'var(--text)':'var(--muted)'};margin-bottom:1px">${p.title}</div>
+      <div style="font-size:10px;color:var(--muted)">${p.done?'Completed':p.active?'In progress':'Locked'}</div>
+    </div>
+  </div>`).join('')
+
+// Achievements
+const ACHV=[
+  {icon:'🎯',label:'First signal',col:'var(--green)'},
+  {icon:'📚',label:'Course done',col:'var(--cyan)'},
+  {icon:'🔥',label:'7 day streak',col:'var(--orange)'},
+  {icon:'💡',label:'Quiz master',col:'var(--gold)'},
+  {icon:'🚀',label:'1000 XP',col:'var(--purple)'},
+  {icon:'🔒',label:'Risk master',col:'var(--muted)'},
+]
+document.getElementById('achievements').innerHTML=ACHV.map(a=>`
+  <div style="text-align:center;padding:.75rem .5rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;opacity:${a.col==='var(--muted)'?'0.4':'1'}">
+    <div style="font-size:22px;margin-bottom:4px">${a.icon}</div>
+    <div style="font-size:10px;color:${a.col};font-weight:600">${a.label}</div>
+  </div>`).join('')
+
+// Ticker
+const TDATA=[{s:'AAPL',p:189.42,c:1.24},{s:'TSLA',p:245.30,c:-2.11},{s:'NVDA',p:875.40,c:3.21},{s:'MSFT',p:415.10,c:1.53},{s:'GOOGL',p:175.80,c:0.87},{s:'META',p:520.20,c:0.95}]
+document.getElementById('tickerTrack').innerHTML=[...TDATA,...TDATA].map(s=>`
+  <span class="tick"><span class="tick-sym">${s.s}</span><span style="color:var(--text)">$${s.p.toFixed(2)}</span><span class="${s.c>=0?'up':'dn'}">${s.c>=0?'+':''}${s.c}%</span></span>`).join('')
+</script>
+</body>
+</html>
