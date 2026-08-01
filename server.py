@@ -49,6 +49,22 @@ def get_stock(symbol):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+@app.route("/stocks/<symbol>/history", methods=["GET"])
+def get_stock_history(symbol):
+    try:
+        ticker = yf.Ticker(symbol.upper())
+        history = ticker.history(period="30d")
+        prices = []
+        for date, row in history.iterrows():
+            prices.append({
+                "date": str(date.date()),
+                "close": round(float(row["Close"]), 2),
+                "volume": int(row["Volume"])
+            })
+        return jsonify(prices)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.route("/predict/<symbol>", methods=["GET"])
 def predict(symbol):
     try:
