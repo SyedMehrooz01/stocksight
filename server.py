@@ -10,18 +10,6 @@ CORS(app)
 
 # ── SERVE FRONTEND ──────────────────────────────
 
-@app.route("/")
-def index():
-    return send_from_directory(os.path.abspath(os.path.dirname(__file__)), "index.html")
-
-@app.route('/<path:filename>')
-def serve_file(filename):
-    if '.' in filename:
-        root = os.path.abspath(os.path.dirname(__file__))
-        if os.path.exists(os.path.join(root, filename)):
-            return send_from_directory(root, filename)
-    return jsonify({"error": "Not Found"}), 404
-
 # ── DATABASE ──────────────────────────────
 
 def get_db():
