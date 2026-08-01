@@ -165,6 +165,11 @@ PSX_STOCKS = [
     {"symbol": "HUBC.KA", "name": "Hub Power Company"},
     {"symbol": "MARI.KA", "name": "Mari Petroleum"},
     {"symbol": "TRG.KA",  "name": "TRG Pakistan"},
+    {"symbol": "BAHL.KA", "name": "Bank AL Habib"},
+    {"symbol": "FFBL.KA", "name": "Fauji Fertilizer Bin Qasim"},
+    {"symbol": "FFC.KA",  "name": "Fauji Fertilizer Company"},
+    {"symbol": "SNGP.KA", "name": "Sui Northern Gas Pipelines"},
+    {"symbol": "PPL.KA",  "name": "Pakistan Petroleum Limited"},
 ]
 
 @app.route("/psx", methods=["GET"])
@@ -205,6 +210,22 @@ def get_psx_stock(symbol):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+@app.route("/psx/<symbol>/history", methods=["GET"])
+def get_psx_history(symbol):
+    try:
+        ticker = yf.Ticker(symbol.upper() + ".KA")
+        history = ticker.history(period="30d")
+        prices = []
+        for date, row in history.iterrows():
+            prices.append({
+                "date": str(date.date()),
+                "close": round(row["Close"], 2),
+                "volume": int(row["Volume"])
+            })
+        return jsonify(prices)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.route("/predict/psx/<symbol>", methods=["GET"])
 def predict_psx(symbol):
     try:
@@ -213,3 +234,38 @@ def predict_psx(symbol):
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@app.route("/psx/index", methods=["GET"])
+def get_kse100():
+    try:
+        ticker = yf.Ticker("^KSE100")
+        info = ticker.info
+        return jsonify({
+            "name": "KSE-100 Index",
+            "value": info.get("regularMarketPrice", 0),
+            "change": round(info.get("regularMarketChangePercent", 0), 2),
+            "high": info.get("regularMarketDayHigh", 0),
+            "low": info.get("regularMarketDayLow", 0),
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# ── SERVE FRONTEND FILES ──────────────────────────────
+
+API_ROUTES = ['stocks', 'watchlist', 'portfolio', 'predict', 'psx']
+
+@app.route('/<path:filename>')
+def serve_file(filename):
+    top = filename.split('/')[0]
+    if top in API_ROUTES:
+        return jsonify({"error": "Route not found"}), 404
+    if '.' in filename:
+        root = os.path.abspath(os.path.dirname(__file__))
+        if os.path.exists(os.path.join(root, filename)):
+            return send_from_directory(root, filename)
+    return jsonify({"error": "Not Found"}), 404
+
+# ── THIS IS ALWAYS LAST ──────────────────────────────
+
+if __name__ == "__main__":
+    app.run(debug=True)
