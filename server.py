@@ -1,37 +1,36 @@
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
+from model import predict_stock
 import yfinance as yf
 import psycopg2
+import os
 
 app = Flask(__name__)
 CORS(app)
 
-# serve frontend files from project root
-import os
-
+# ── SERVE FRONTEND ──────────────────────────────
 
 @app.route("/")
 def index():
     return send_from_directory(os.path.abspath(os.path.dirname(__file__)), "index.html")
 
-
 @app.route('/<path:filename>')
 def serve_file(filename):
-    # only serve files with an extension (avoid catching API routes)
     if '.' in filename:
         root = os.path.abspath(os.path.dirname(__file__))
         if os.path.exists(os.path.join(root, filename)):
             return send_from_directory(root, filename)
     return jsonify({"error": "Not Found"}), 404
 
-# database connection
+# ── DATABASE ──────────────────────────────
+
 def get_db():
     return psycopg2.connect(
         host="localhost",
         port=5432,
         database="stocksight",
         user="postgres",
-        password="5599"   # replace with your password or set via environment
+        password="5599"
     )
 
 # ── STOCK ROUTES ──────────────────────────────
@@ -68,9 +67,18 @@ def get_stock(symbol):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+# ── PREDICT ROUTE ──────────────────────────────
+
+@app.route("/predict/<symbol>", methods=["GET"])
+def predict(symbol):
+    try:
+        result = predict_stock(symbol.upper())
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 # ── WATCHLIST ROUTES ──────────────────────────────
 
-# get all watchlist items
 @app.route("/watchlist", methods=["GET"])
 def get_watchlist():
     conn = get_db()
@@ -84,7 +92,6 @@ def get_watchlist():
         for r in rows
     ])
 
-# add to watchlist
 @app.route("/watchlist", methods=["POST"])
 def add_to_watchlist():
     data = request.get_json()
@@ -101,7 +108,6 @@ def add_to_watchlist():
     conn.close()
     return jsonify({"id": new_id, "symbol": symbol}), 201
 
-# delete from watchlist
 @app.route("/watchlist/<int:id>", methods=["DELETE"])
 def remove_from_watchlist(id):
     conn = get_db()
@@ -114,7 +120,6 @@ def remove_from_watchlist(id):
 
 # ── PORTFOLIO ROUTES ──────────────────────────────
 
-# get portfolio
 @app.route("/portfolio", methods=["GET"])
 def get_portfolio():
     conn = get_db()
@@ -128,7 +133,6 @@ def get_portfolio():
         for r in rows
     ])
 
-# add to portfolio
 @app.route("/portfolio", methods=["POST"])
 def add_to_portfolio():
     data = request.get_json()
@@ -143,6 +147,8 @@ def add_to_portfolio():
     cursor.close()
     conn.close()
     return jsonify({"id": new_id, **data}), 201
+
+# ── THIS IS ALWAYS LAST ──────────────────────────────
 
 if __name__ == "__main__":
     app.run(debug=True)
