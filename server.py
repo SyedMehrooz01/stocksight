@@ -8,10 +8,6 @@ import os
 app = Flask(__name__)
 CORS(app)
 
-# ── SERVE FRONTEND ──────────────────────────────
-
-# ── DATABASE ──────────────────────────────
-
 def get_db():
     return psycopg2.connect(
         host="localhost",
@@ -20,8 +16,6 @@ def get_db():
         user="postgres",
         password="5599"
     )
-
-# ── STOCK ROUTES ──────────────────────────────
 
 def get_stock_data(symbol):
     stock = yf.Ticker(symbol)
@@ -55,8 +49,6 @@ def get_stock(symbol):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-# ── PREDICT ROUTE ──────────────────────────────
-
 @app.route("/predict/<symbol>", methods=["GET"])
 def predict(symbol):
     try:
@@ -64,8 +56,6 @@ def predict(symbol):
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
-# ── WATCHLIST ROUTES ──────────────────────────────
 
 @app.route("/watchlist", methods=["GET"])
 def get_watchlist():
@@ -106,8 +96,6 @@ def remove_from_watchlist(id):
     conn.close()
     return jsonify({"deleted": True})
 
-# ── PORTFOLIO ROUTES ──────────────────────────────
-
 @app.route("/portfolio", methods=["GET"])
 def get_portfolio():
     conn = get_db()
@@ -135,12 +123,6 @@ def add_to_portfolio():
     cursor.close()
     conn.close()
     return jsonify({"id": new_id, **data}), 201
-
-# ── THIS IS ALWAYS LAST ──────────────────────────────
-
-if __name__ == "__main__":
-    app.run(debug=True)
-# ── PAKISTAN STOCK EXCHANGE ROUTES ──────────────────────────────
 
 PSX_STOCKS = [
     {"symbol": "OGDC.KA", "name": "Oil & Gas Development Co."},
@@ -238,8 +220,6 @@ def get_kse100():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-# ── SERVE FRONTEND FILES ──────────────────────────────
-
 API_ROUTES = ['stocks', 'watchlist', 'portfolio', 'predict', 'psx']
 
 @app.route('/<path:filename>')
@@ -253,7 +233,9 @@ def serve_file(filename):
             return send_from_directory(root, filename)
     return jsonify({"error": "Not Found"}), 404
 
-# ── THIS IS ALWAYS LAST ──────────────────────────────
+@app.route("/")
+def index():
+    return send_from_directory(os.path.abspath(os.path.dirname(__file__)), "index.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
