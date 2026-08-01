@@ -152,3 +152,64 @@ def add_to_portfolio():
 
 if __name__ == "__main__":
     app.run(debug=True)
+# ── PAKISTAN STOCK EXCHANGE ROUTES ──────────────────────────────
+
+PSX_STOCKS = [
+    {"symbol": "OGDC.KA", "name": "Oil & Gas Development Co."},
+    {"symbol": "HBL.KA",  "name": "Habib Bank Limited"},
+    {"symbol": "LUCK.KA", "name": "Lucky Cement"},
+    {"symbol": "PSO.KA",  "name": "Pakistan State Oil"},
+    {"symbol": "ENGRO.KA","name": "Engro Corporation"},
+    {"symbol": "UBL.KA",  "name": "United Bank Limited"},
+    {"symbol": "MCB.KA",  "name": "MCB Bank Limited"},
+    {"symbol": "HUBC.KA", "name": "Hub Power Company"},
+    {"symbol": "MARI.KA", "name": "Mari Petroleum"},
+    {"symbol": "TRG.KA",  "name": "TRG Pakistan"},
+]
+
+@app.route("/psx", methods=["GET"])
+def get_psx_stocks():
+    results = []
+    for stock in PSX_STOCKS:
+        try:
+            ticker = yf.Ticker(stock["symbol"])
+            info = ticker.info
+            results.append({
+                "symbol": stock["symbol"].replace(".KA", ""),
+                "name": stock["name"],
+                "price": info.get("currentPrice", 0),
+                "change": round(info.get("regularMarketChangePercent", 0), 2),
+                "volume": info.get("volume", 0),
+                "high_52w": info.get("fiftyTwoWeekHigh", 0),
+                "low_52w": info.get("fiftyTwoWeekLow", 0),
+            })
+        except:
+            pass
+    return jsonify(results)
+
+@app.route("/psx/<symbol>", methods=["GET"])
+def get_psx_stock(symbol):
+    try:
+        ticker = yf.Ticker(symbol.upper() + ".KA")
+        info = ticker.info
+        return jsonify({
+            "symbol": symbol.upper(),
+            "name": info.get("longName", symbol),
+            "price": info.get("currentPrice", 0),
+            "change": round(info.get("regularMarketChangePercent", 0), 2),
+            "volume": info.get("volume", 0),
+            "market_cap": info.get("marketCap", 0),
+            "high_52w": info.get("fiftyTwoWeekHigh", 0),
+            "low_52w": info.get("fiftyTwoWeekLow", 0),
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route("/predict/psx/<symbol>", methods=["GET"])
+def predict_psx(symbol):
+    try:
+        result = predict_stock(symbol.upper() + ".KA")
+        result["symbol"] = symbol.upper()
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
